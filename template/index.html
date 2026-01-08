@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date Difference Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('statistic', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Date Difference Calculator</h2>
+
+        <form method="POST">
+            <label for="start">Start Date:</label>
+            <input type="date" id="start" name="start" required>
+
+            <label for="end">End Date:</label>
+            <input type="date" id="end" name="end" required>
+
+            <input type="submit" value="Calculate">
+        </form>
+
+        {% if result is not none %}
+            <div class="result">Difference: {{ result }} days</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
